@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quán Điện Tử</title>
-<meta name="description" content="Chọn băng nào, chơi băng đó. Mở là chơi, không phải cài.">
+<meta name="description" content="Chọn băng nào, chơi băng đó. Một nick chơi hết.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Quán Điện Tử">
-<meta property="og:description" content="Chọn băng nào, chơi băng đó. Mở là chơi, không phải cài.">
+<meta property="og:description" content="Chọn băng nào, chơi băng đó. Một nick chơi hết.">
 <meta property="og:url" content="https://vietlong1607-cloud.github.io/">
 <meta property="og:image" content="https://vietlong1607-cloud.github.io/bia.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f7a78">
 <link rel="preload" href="chu-vo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="quan.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Quán Điện Tử"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="bieu-tuong.png">
 <link rel="apple-touch-icon" href="bieu-tuong.png">
 <style>
@@ -25,15 +26,18 @@
 *{margin:0;box-sizing:border-box}[hidden]{display:none!important}
 html{background:#1f7a78;-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100svh;color:#fff;font:500 18px/1.3 Signika,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;
-  background:linear-gradient(#f2c14b 0 var(--son),#8e2f22 var(--son) calc(var(--son) + 7px),#1f7a78 calc(var(--son) + 7px));--son:144px}
+  --tren:env(safe-area-inset-top,0px);padding:var(--tren) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);background:linear-gradient(#f2c14b 0 calc(var(--son) + var(--tren)),#8e2f22 calc(var(--son) + var(--tren)) calc(var(--son) + var(--tren) + 7px),#1f7a78 calc(var(--son) + var(--tren) + 7px));--son:144px}
 header{position:relative;height:144px;padding:20px 20px 0;max-width:1240px;margin:auto}
 h1{width:min(100%,336px);line-height:0;margin-top:-6px}h1 svg{display:block;width:100%;height:auto;overflow:visible}
 header p{display:none;color:#4a1c10;font-weight:600;margin-top:10px}
+/* mác treo: cài quán vào máy, chỉ hiện trên điện thoại */
+#cach h2{padding-right:0}#cai{appearance:none;white-space:nowrap;border:0;cursor:pointer;position:absolute;right:14px;top:73px;width:104px;height:56px;padding:0 8px 1px 25px;text-align:left;color:#fff3cf;font:600 16px/19px Signika,sans-serif;transform:rotate(2deg);background:radial-gradient(circle at 14px 50%,#f2c14b 4px,#8e2f22 4.6px);clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 72%,0 28%)}#cai:active{transform:rotate(2deg) translateY(2px)}#cai:focus-visible{text-decoration:underline}
+.cai .the{max-width:calc(100% - 112px)}@media (max-width:350px){.the{padding-right:10px}.the small{font-size:13.5px;white-space:nowrap}#cai{width:92px;font-size:14.5px;padding-left:22px}.cai .the{max-width:calc(100% - 96px)}}
 /* quyển sổ của quán: ai làm nick thì ghi tên vào đây */
 :root{--ke:#a9c3e6;--ly:#dfe8f3;--muc:#1d3a94;--giay:#fbfaf2;--do:#c4221c}
 .the{appearance:none;border:0;cursor:pointer;display:block;font:400 21px/30px Vo,cursive;-webkit-text-stroke:.35px currentColor;color:var(--muc);text-align:left;padding:3px 22px 5px 42px;min-height:62px;max-width:100%;margin-top:6px;transform:rotate(-1.2deg);transition:transform .12s ease-out;will-change:transform;
   background:linear-gradient(90deg,transparent 31px,#e2675f 31px 32.5px,transparent 32.5px),linear-gradient(90deg,#0000002e,transparent 9px),repeating-linear-gradient(transparent 0 calc(30px/2 + 0.4850*21px + 2px),var(--ke) calc(30px/2 + 0.4850*21px + 2px + .5px) calc(30px/2 + 0.4850*21px + 2px + 1px),transparent calc(30px/2 + 0.4850*21px + 2px + 1.5px) 30px) 0 3px,var(--giay);box-shadow:2px 2px 0 #e9e4d2,4px 4px 0 #b98a2a,-3px 0 0 #28497f}
-.the b{display:block;font-weight:400;white-space:nowrap}.the b.dai{font-size:.76em}.the small{display:block;font:500 15px/26px Signika,sans-serif;-webkit-text-stroke:0;color:#4b5a7d}
+.the b{display:block;font-weight:400;white-space:nowrap;overflow:hidden;overflow:clip visible;text-overflow:ellipsis}.the b.dai{font-size:.76em}.the small{display:block;font:500 15px/26px Signika,sans-serif;-webkit-text-stroke:0;color:#4b5a7d}
 @media (hover:hover){.the:hover{transform:rotate(.4deg) translateY(-3px)}}.the:active{transform:translateY(2px)}.the:focus-visible{outline:4px solid #1f6563;outline-offset:3px}
 ul{list-style:none;padding:0 16px;max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));column-gap:44px}
 li{position:relative;padding:22px 0 0;display:flex;align-items:flex-end}
@@ -44,7 +48,7 @@ ul{--ke-cao:74px}
 .bang{position:relative;z-index:1;display:block;width:100%;max-width:400px;margin:0 auto;color:#2b1a10;text-decoration:none}
 .bang::before{content:"";position:absolute;left:5%;right:3%;bottom:calc(var(--ke-cao) - 8px);height:7px;background:#3a2a1852;border-radius:50%}
 .bang img{position:relative;display:block;width:100%;height:auto;aspect-ratio:var(--ti);margin-bottom:-4px;transition:transform .16s ease-out}
-.bang span{position:relative;display:flex;flex-direction:column;justify-content:center;width:fit-content;max-width:100%;min-height:52px;margin:10px 0 5px;padding:5px 16px 6px;background:#fbf7ea;box-shadow:0 2px 0 #7d5f38;font-weight:600;line-height:1.2}
+.bang span{position:relative;display:flex;flex-direction:column;justify-content:center;width:fit-content;max-width:100%;min-height:52px;margin:10px auto 5px;text-align:center;padding:5px 16px 6px;background:#fbf7ea;box-shadow:0 2px 0 #7d5f38;font-weight:600;line-height:1.2}
 .bang em{display:block;font-style:normal;font-weight:500;font-size:.82em;color:#6b4a2c}.bang em:empty{display:none}
 @media (hover:hover){.bang:hover img{transform:translateY(-12px) rotate(-1.2deg)}}
 .bang:focus-visible{outline:0}.bang:focus-visible img{transform:translateY(-12px)}.bang:focus-visible span{outline:4px solid #ffe08a}
@@ -56,11 +60,11 @@ dialog{--o:46px;--c:23px;margin:auto;border:0;padding:10px 12px 16px;background:
   box-shadow:-5px 0 0 #28497f,3px 3px 0 #ece7d6,4px 4px 0 #cfc8b0,7px 6px 0 #ece7d6,8px 7px 0 #cfc8b0,8px 12px 0 #28497f}
 .phieu::before,.phieu::after{content:"";position:absolute;left:5px;width:3px;height:26px;background:#8b8f96;border-radius:2px}.phieu::before{top:18%}.phieu::after{bottom:18%}
 .phieu h2{font:inherit;font-size:33px;overflow-wrap:anywhere;padding-right:80px}.phieu h2.dai{font-size:calc(var(--c) + 3px)!important}.phieu p{font:500 17px/calc(var(--o)/2) Signika,sans-serif;-webkit-text-stroke:0;color:#33446f}
-#nhac{min-height:var(--o);padding-top:3px}
+#nhac{text-wrap:balance;min-height:var(--o);padding-top:3px}
 .dongke{display:flex;align-items:baseline}.dongke label{flex:none;margin-right:12px}
 .phieu input{flex:1;min-width:0;width:100%;border:0;background:none;font:inherit;-webkit-text-stroke:inherit;color:#101c4d;padding:0;height:var(--o);outline:0;border-radius:0;appearance:none;caret-color:var(--do)}
 .dongke:focus-within{background:linear-gradient(#ffe9808c,#ffe9808c) 0 calc(var(--o) - 38px)/100% 26px no-repeat}
-.phieu button{appearance:none;border:0;background:none;color:inherit;font:inherit;-webkit-text-stroke:inherit;cursor:pointer;padding:0;min-height:44px}.phieu button:focus-visible{outline:3px solid var(--do);outline-offset:3px}
+#buoc{padding-top:calc(var(--o)/2)}#cach p{padding:0 0 calc(var(--o)/2)}#cach p b{font-weight:700;color:var(--muc)}#cach p:last-of-type{padding-bottom:0}.phieu button{appearance:none;border:0;background:none;color:inherit;font:inherit;-webkit-text-stroke:inherit;cursor:pointer;padding:0;min-height:44px}.phieu button:focus-visible{outline:3px solid var(--do);outline-offset:3px}
 #hien{flex:none;font-size:18px;padding:0 0 0 10px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}#o-ten.dai{font-size:.8em}#so span{display:inline-block}#loi{font:inherit!important;font-size:20px!important;-webkit-text-stroke:.35px currentColor!important;color:var(--do)!important;min-height:var(--o);line-height:calc(var(--o)*.72)!important;transform:rotate(-.8deg)}
 .cuoi{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:calc(var(--o)*2)}#doi,.dong,.them{font-size:19px!important;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-align:left;line-height:30px!important}.dong{position:absolute;right:18px;top:12px}
 /* nút là dấu mộc của quán */
@@ -79,7 +83,7 @@ dialog{--o:46px;--c:23px;margin:auto;border:0;padding:10px 12px 16px;background:
 #may i{position:absolute;right:34px;top:36px;width:14px;height:14px;border-radius:50%;background:#5a1010}
 .cam #may{transform:none;visibility:visible}.cam #may i{background:#ff4a2e;transition:background 0s .42s}
 .cam li{z-index:0}.cam li.chon{z-index:8}.cam li:not(.chon) img{opacity:.35;transition:opacity .2s}
-@media (min-width:760px){body{--son:176px}header{height:176px;padding:32px 32px 0}h1{width:min(560px,56vw)}header p{display:block;font-size:21px;margin-top:4px}.the{position:absolute;right:36px;top:46px;margin:0;max-width:320px;padding-right:30px}ul{padding:0 32px}li{padding-top:52px}.bang span{font-size:20px}ul{--ke-cao:80px}.bang span{min-height:58px}}
+@media (min-width:760px){body{--son:176px}header{height:176px;padding:32px 32px 0}h1{width:min(560px,56vw)}header p{display:block;font-size:21px;margin-top:4px}.the{position:absolute;right:36px;top:46px;margin:0;max-width:320px;padding-right:30px}ul{padding:0 32px}li{padding-top:52px}.bang span{font-size:20px}#cai{top:124px;right:40px;width:166px;height:44px}#cai br{display:none}.cai .the{max-width:320px}ul{--ke-cao:80px}.bang span{min-height:58px}}
 @media (min-width:760px) and (max-width:1059px){ul{column-gap:24px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}.bang span{font-size:17px}}
 @media (min-width:1060px){ul,header{max-width:1560px}.bang{max-width:470px}li{padding-top:min(7vh,76px)}}
 /* màn rộng: máy nằm sẵn trên quầy, bấm băng thì trồi lên */
@@ -88,12 +92,14 @@ dialog{--o:46px;--c:23px;margin:auto;border:0;padding:10px 12px 16px;background:
 @media (min-width:1240px) and (min-height:620px){.the{position:fixed;z-index:3;left:calc(50% + 318px);right:auto;top:auto;bottom:-16px;width:292px;max-width:none;height:158px;font-size:30px;line-height:42px;padding:8px 20px 0 56px;transform:rotate(-4deg);transform-origin:50% 100%;
   background:linear-gradient(90deg,transparent 43px,#e2675f 43px 44.6px,transparent 44.6px),linear-gradient(90deg,#00000038,transparent 16px),repeating-linear-gradient(transparent 0 calc(42px/2 + 0.4850*30px + 3px),var(--ke) calc(42px/2 + 0.4850*30px + 3px + .5px) calc(42px/2 + 0.4850*30px + 3px + 1.4px),transparent calc(42px/2 + 0.4850*30px + 3px + 1.9px) 42px) 0 8px,var(--giay);box-shadow:3px 0 0 #ece7d6,4px 0 0 #cfc8b0,7px 2px 0 #ece7d6,8px 2px 0 #cfc8b0,-5px 0 0 #28497f,12px 4px 0 #28497f}.the small{font-size:18px;line-height:42px}.the b.dai{font-size:.64em}.cam .the{z-index:0}}
 @media (min-width:1700px) and (min-height:900px){.bang{max-width:500px}.bang span{font-size:23px}#may{width:680px;margin-left:-340px;height:170px}.the{left:calc(50% + 390px);width:340px;height:196px;font-size:34px}}
-@media (max-height:480px) and (min-width:600px){body{--son:84px}header{height:84px;padding:14px 24px 0;display:flex;align-items:baseline;gap:22px}h1{width:360px;margin-top:-4px}header p{display:none}.the{position:absolute;right:26px;top:9px;margin:0}ul{padding:0 24px;column-gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}li{padding-top:10px}ul{--ke-cao:62px}.bang{max-width:228px}.bang span{font-size:15px;min-height:42px;margin-top:9px;padding:3px 12px 4px}}
+@media (max-height:480px) and (min-width:600px){body{--son:84px}header{height:84px;padding:14px 24px 0;display:flex;align-items:baseline;gap:22px}h1{width:360px;margin-top:-4px}header p{display:none}.the,.cai .the{position:absolute;right:26px;top:9px;margin:0;max-width:228px}#cai{right:264px;top:14px;width:104px;height:54px}#cai br{display:inline}ul{padding:0 24px;column-gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}li{padding-top:10px}ul{--ke-cao:62px}.bang{max-width:228px}.bang span{font-size:15px;min-height:42px;margin-top:9px;padding:3px 12px 4px}}
+@media (max-height:480px) and (min-width:600px) and (max-width:779px){h1{width:250px;margin-top:4px}ul{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.bang span{font-size:14px;padding:3px 8px 4px}}
+@media (max-height:480px) and (min-width:600px) and (max-width:666px){h1{width:212px;margin-top:8px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><h1><svg viewBox="-18 0 836 134" role="img" aria-label="Quán Điện Tử"><defs><g id="day" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M46 15C19 14 8 35 8 57s12 44 37 43 36-22 36-44S71 16 46 15M50 76c9 4 20 20 38 23M106 53v27c0 27 34 24 34-3V53v35c0 9 4 12 10 10M206 77c0 17-10 24-22 24-13 0-22-10-22-25s9-24 22-24 22 9 22 25V54v34c0 9 4 12 10 10M183 36l15-18M234 54v46-22c0-33 36-34 36-3v25" transform="translate(-14)"/><path d="M318 17v82h10c60 1 62-84 2-83h-20M303 58h35M404 54v34c0 9 4 12 10 10M432 78h42c0-34-42-35-43-1-1 28 34 32 43 13M437 38l16-16 16 16M498 54v46-22c0-33 36-34 36-3v25M566 19c18-5 46 4 70-1M602 18v82M650 54v26c0 27 38 24 38-3V54v10c10 0 16-9 10-20M688 76c0 24 14 30 30 20s14-34 34-30M659 34c-2-16 20-18 19-6-1 8-10 6-10 14"/><path d="M404 33v.1M453 121v.1"/></g></defs><use href="#day" stroke="#74150f" stroke-width="16"/><use href="#day" stroke="#c9281f" stroke-width="11.5"/><use href="#day" stroke="#f08a6c" stroke-width="2" transform="translate(-2.2 -2.4)"/><g transform="rotate(7 780 70)"><path d="M748 44h62c5 0 7 3 7 7v36c0 5-3 7-7 7h-62c-5 0-7-2-7-7V51c0-5 2-7 7-7z" fill="#f4ecd8" stroke="#4a1c10" stroke-width="4"/><path d="M757 58h6v7h7v7h-7v7h-6v-7h-7v-7h7z" fill="#4a1c10"/><path d="M776 77h9" stroke="#8b7a62" stroke-width="4" stroke-linecap="round"/><circle cx="792" cy="74" r="5.5" fill="#c9281f"/><circle cx="805" cy="65" r="5.5" fill="#c9281f"/></g></svg></h1><p>Chọn băng nào, chơi băng đó.</p><button class="the" id="the" type="button"><b>Vào nick</b><small>Đổi máy vẫn còn bài</small></button></header>
+<header><h1><svg viewBox="-18 0 836 134" role="img" aria-label="Quán Điện Tử"><defs><g id="day" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M46 15C19 14 8 35 8 57s12 44 37 43 36-22 36-44S71 16 46 15M50 76c9 4 20 20 38 23M106 53v27c0 27 34 24 34-3V53v35c0 9 4 12 10 10M206 77c0 17-10 24-22 24-13 0-22-10-22-25s9-24 22-24 22 9 22 25V54v34c0 9 4 12 10 10M183 36l15-18M234 54v46-22c0-33 36-34 36-3v25" transform="translate(-14)"/><path d="M318 17v82h10c60 1 62-84 2-83h-20M303 58h35M404 54v34c0 9 4 12 10 10M432 78h42c0-34-42-35-43-1-1 28 34 32 43 13M437 38l16-16 16 16M498 54v46-22c0-33 36-34 36-3v25M566 19c18-5 46 4 70-1M602 18v82M650 54v26c0 27 38 24 38-3V54v10c10 0 16-9 10-20M688 76c0 24 14 30 30 20s14-34 34-30M659 34c-2-16 20-18 19-6-1 8-10 6-10 14"/><path d="M404 33v.1M453 121v.1"/></g></defs><use href="#day" stroke="#74150f" stroke-width="16"/><use href="#day" stroke="#c9281f" stroke-width="11.5"/><use href="#day" stroke="#f08a6c" stroke-width="2" transform="translate(-2.2 -2.4)"/><g transform="rotate(7 780 70)"><path d="M748 44h62c5 0 7 3 7 7v36c0 5-3 7-7 7h-62c-5 0-7-2-7-7V51c0-5 2-7 7-7z" fill="#f4ecd8" stroke="#4a1c10" stroke-width="4"/><path d="M757 58h6v7h7v7h-7v7h-6v-7h-7v-7h7z" fill="#4a1c10"/><path d="M776 77h9" stroke="#8b7a62" stroke-width="4" stroke-linecap="round"/><circle cx="792" cy="74" r="5.5" fill="#c9281f"/><circle cx="805" cy="65" r="5.5" fill="#c9281f"/></g></svg></h1><p>Chọn băng nào, chơi băng đó.</p><button class="the" id="the" type="button"><b>Vào nick</b><small>Có nick mới chơi được</small></button><button id="cai" type="button" data-nguyen hidden>Cài quán<br> vào máy</button></header>
 <main><ul>
 <li><a class="bang" data-ma="can-nui" href="https://vietlong1607-cloud.github.io/can-nui/" style="--ti:1364/1023"><img src="bang-can-nui.webp" width="1364" height="1023" alt="Cắn Núi"><span>Núi biết đau, cắn khẽ thôi<em></em></span></a></li>
 <li><a class="bang" data-ma="duong-ve-lang" href="https://vietlong1607-cloud.github.io/duong-ve-lang/" style="--ti:1364/1023"><img src="bang-duong-ve-lang.webp" width="1364" height="1023" alt="Đường Về Làng"><span>Đã hứa thì phải về<em></em></span></a></li>
@@ -108,35 +114,63 @@ dialog{--o:46px;--c:23px;margin:auto;border:0;padding:10px 12px 16px;background:
 <div class="dongke"><label for="o-mk" id="l-mk">Mật khẩu:</label><input id="o-mk" name="password" type="password" autocomplete="current-password" maxlength="64" enterkeyhint="go"><button type="button" id="hien" aria-pressed="false">hiện</button></div></div>
 <p id="loi" role="alert"></p><div class="cuoi"><button id="lam" type="submit"></button><button id="doi" type="button"></button><button class="them" id="mk" type="button">Đổi mật khẩu</button></div>
 <button class="dong" id="dong" type="button">Gấp sổ</button><div id="moc" aria-hidden="true"></div></form></dialog>
+<dialog id="cach" aria-labelledby="ten-cach"><div class="phieu"><h2 id="ten-cach">Cài vào máy</h2><div id="buoc"></div><button class="dong" id="dong-cach" type="button">Gấp sổ</button></div></dialog>
 <script src="nick.js"></script>
 <script>
+const DUOI = location.search.includes('vao=') ? location.hash : ''; let dich = null; /* băng đang chờ vào nick */
 const B = document.body, may = document.getElementById('may');
 const thoi = () => { B.classList.remove('cam'); document.querySelectorAll('.chon').forEach((l) => { l.classList.remove('chon'); l.querySelector('img').getAnimations().forEach((a) => a.cancel()); }); };
+document.querySelectorAll('.bang').forEach((a) => a.setAttribute('data-nguyen', '')); /* bấm băng là sang game luôn, vào game mới mở full */
 document.querySelectorAll('.bang').forEach((a) => a.addEventListener('click', (e) => {
-  if (e.ctrlKey || e.metaKey || e.shiftKey || !a.animate || !a.querySelector('img').complete || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return; docNick(); if (Q && !Q.ten) { e.preventDefault(); return moCong(a); }
+  if (!a.animate || !a.querySelector('img').complete || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   e.preventDefault(); if (B.classList.contains('cam')) return;
   const h = a.querySelector('img'), r = h.getBoundingClientRect(), x = innerWidth / 2 - r.left - r.width / 2, y = innerHeight - 132 - r.bottom;
   a.parentElement.classList.add('chon'); B.classList.add('cam');
   h.animate([{ transform: 'none' }, { transform: `translate(${x}px,${y - 26}px) rotate(0deg)`, offset: .55, easing: 'ease-in' }, { transform: `translate(${x}px,${y + 70}px)`, offset: .8 }, { transform: `translate(${x}px,${y + 64}px)` }], { duration: 560, easing: 'ease-out', fill: 'forwards' });
   setTimeout(() => { location.href = a.href; }, 600); setTimeout(thoi, 6000);
 }));
-addEventListener('pageshow', (e) => { if (e.persisted) { thoi(); ke(); } }); /* bấm lùi từ game về thì kệ nguyên như cũ */
+addEventListener('pageshow', (e) => { if (e.persisted) { thoi(); Q?.docLai(); ke(); } }); /* bấm lùi từ game về thì kệ nguyên như cũ */
+/* cài quán vào máy: có lời mời của trình duyệt thì dùng, không thì chỉ cách làm tay */
+let moi = null; const UA = navigator.userAgent, TAO = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), LA_APP = matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches || navigator.standalone === true;
+const TRONG = /FBAN|FBAV|FB_IAB|Zalo|Instagram|TikTok|musical_ly|Bytedance/i.test(UA), nutCai = document.getElementById('cai'), cach = document.getElementById('cach');
+const hienCai = (h) => { nutCai.hidden = !h; nutCai.parentElement.classList.toggle('cai', h); }; const nhoCai = (v) => { try { v === undefined ? 0 : v ? localStorage.setItem('quan-da-cai', '1') : localStorage.removeItem('quan-da-cai'); return localStorage.getItem('quan-da-cai'); } catch { return null; } }, CHAM = matchMedia('(pointer:coarse)').matches; hienCai(!LA_APP && CHAM && !nhoCai());
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); moi = e; nhoCai(false); hienCai(!LA_APP && CHAM); }); /* trình duyệt mời cài nghĩa là máy chưa có quán, kể cả khi đã gỡ */ addEventListener('appinstalled', () => { nhoCai(true); hienCai(false); if (cach.open) cach.close(); });
+nutCai.onclick = async () => {
+  if (moi) { const m = moi; moi = null; try { await m.prompt(); return; } catch {} }
+  if (document.fullscreenElement) self.QUAN_TU_THOAT = 1, await document.exitFullscreen().catch(() => {}); /* thoát ra mới thấy nút của trình duyệt */
+  const B1 = TAO ? (TRONG ? ['Bấm dấu <b>ba chấm</b>, chọn <b>mở bằng Safari</b>.'] : []).concat('Bấm nút <b>Chia sẻ</b>, ô vuông có mũi tên chỉ lên. Không thấy thì bấm nút cạnh địa chỉ trang trước.', 'Chọn <b>Thêm vào MH chính</b>, để bật <b>Mở dưới dạng ứng dụng web</b>, rồi bấm <b>Thêm</b>.', 'Mở quán từ hình mới, rồi vào lại nick để có bài cũ.') : ['Bấm nút menu của trình duyệt, thường là <b>ba chấm</b> ở góc trên.', 'Chọn <b>Thêm vào Màn hình chính</b>, rồi bấm <b>Cài đặt</b>.', 'Không thấy dòng đó thì chọn <b>Mở trong Chrome</b>, rồi bấm lại nút cài.'];
+  document.getElementById('buoc').innerHTML = B1.map((x) => `<p>${x}</p>`).join(''); cach.showModal(); document.activeElement?.blur();
+};
+document.getElementById('dong-cach').onclick = () => cach.close(); cach.onclick = (e) => { if (e.target === cach) cach.close(); };
 /* quầy nick */
 const $ = (i) => document.getElementById(i), Q = self.QUAN, quay = $('quay'); let kieu = 'vao', ban = 0;
-const LOI = { sai: 'Sai mật khẩu. Quên thì nhắn chủ quán.', 'chua-co': 'Sổ chưa có nick này. Bấm Làm nick mới.', 'co-roi': 'Nick này có người lấy rồi.', khoa: 'Sai nhiều lần quá. Đợi 10 phút rồi thử lại.', 'nhieu-qua': 'Đông quá, đợi một lát rồi thử lại.', ten: 'Nick dài 2 đến 16 chữ, chỉ dùng chữ và số.', mang: 'Mạng yếu, chưa tới được quán. Bấm lại nhé.', may: 'Máy này đang chặn lưu. Thoát chế độ ẩn danh rồi vào lại.', the: 'Nick đã ra ở máy này. Vào lại giúp quán.' };
+const LOI = { sai: 'Sai mật khẩu. Quên thì nhắn chủ quán.', 'chua-co': 'Sổ chưa có nick này. Bấm Làm nick mới.', 'co-roi': 'Nick này có người lấy rồi. Nick của bạn thì bấm Có nick rồi.', khoa: 'Sai nhiều lần quá. Đợi 10 phút rồi thử lại.', 'nhieu-qua': 'Đông quá, đợi một lát rồi thử lại.', ten: 'Nick dài 2 đến 16 chữ, chỉ dùng chữ và số.', mang: 'Mạng yếu, chưa tới được quán. Bấm lại nhé.', may: 'Máy này đang chặn lưu. Thoát chế độ ẩn danh rồi vào lại.', the: 'Nick đã ra ở máy này. Vào lại giúp quán.' };
 const noi = (t) => { $('loi').textContent = t || ''; };
 let bai = null;
+/* nick dài thì thu chữ cho vừa thẻ */
+function vuaThe() { const b = $('the').firstChild; b.style.fontSize = ''; const r = b.scrollWidth, c = b.clientWidth; if (r > c && c > 0) b.style.fontSize = Math.max(11, parseFloat(getComputedStyle(b).fontSize) * c / r * .97) + 'px'; }
+addEventListener('resize', vuaThe); document.fonts?.ready.then(vuaThe); document.fonts?.addEventListener?.('loadingdone', vuaThe);
 async function ke() {
-  $('the').innerHTML = Q?.ten ? '<b></b><small>Quán đang giữ bài</small>' : '<b>Vào nick</b><small>Đổi máy vẫn còn bài</small>'; if (Q?.ten) { $('the').firstChild.textContent = Q.ten; $('the').firstChild.className = Q.ten.length > 9 ? 'dai' : ''; }
+  if (Q?.ten) tungVao(1);
+  $('the').innerHTML = Q?.ten ? '<b></b><small>Quán đang giữ bài</small>' : '<b>Vào nick</b><small>Có nick mới chơi được</small>'; if (Q?.ten) { $('the').firstChild.textContent = Q.ten; $('the').firstChild.className = Q.ten.length > 9 ? 'dai' : ''; } vuaThe();
   const r = Q?.ten ? await Q.hut() : {}; if (r.loi === 'the') return ke(); if (r.loi) $('the').lastChild.textContent = 'Chưa nối được mạng'; bai = r.bai || null; document.querySelectorAll('.bang').forEach((a) => { a.querySelector('em').textContent = bai ? Q.ke(a.dataset.ma, bai[a.dataset.ma] || {}) : ''; }); if (quay.open && kieu === 'trong') ghiSo();
 }
 const ghiSo = () => { $('so').replaceChildren(...[...document.querySelectorAll('.bang')].map((a) => { const l = document.createElement('li'), t = bai && Q.ke(a.dataset.ma, bai[a.dataset.ma] || {}); const s = document.createElement('span'); s.textContent = t ? t[0].toLowerCase() + t.slice(1) : bai ? 'chưa chơi' : 'đang giở sổ'; l.append(a.querySelector('img').alt.replace(/ /g, '\u00a0') + ': ', s); return l; })); };
 function bay(k) {
-  kieu = k; noi(); hien(k === 'moi' || k === 'mk'); const T = { vao: ['Vào nick', 'Một nick, chơi mọi game của quán.', 'VÀO', 'Làm nick mới'], moi: ['Làm nick mới', 'Đừng lấy mật khẩu Facebook hay ngân hàng.', 'GHI SỔ', 'Có nick rồi'], trong: [Q?.ten || '', '', '', 'Ra khỏi nick'], mk: ['Đổi mật khẩu', 'Đổi xong, máy khác phải vào lại nick.', 'ĐỔI', 'Thôi'] }[k];
+  kieu = k; noi(); hien(k === 'moi' || k === 'mk'); const tro = dich?.querySelector('img').alt, choi = tro && (Q?.coBaiKhach(dich.dataset.ma) ? `Vào nick rồi chơi tiếp ${tro}, bài trên máy vẫn còn.` : `Có nick mới chơi được. Xong là vào ${tro} luôn.`); const T = { vao: ['Vào nick', choi || 'Một nick, chơi mọi game của quán.', 'VÀO', 'Làm nick mới'], moi: ['Làm nick mới', choi ? choi + ' Đừng lấy mật khẩu Facebook.' : 'Đừng lấy mật khẩu Facebook hay ngân hàng.', 'GHI SỔ', 'Có nick rồi'], trong: [Q?.ten || '', '', '', 'Ra khỏi nick'], mk: ['Đổi mật khẩu', 'Đổi xong, máy khác phải vào lại nick.', 'ĐỔI', 'Thôi'] }[k];
   $('ten-phieu').textContent = T[0]; $('ten-phieu').className = k === 'trong' && T[0].length > 9 ? 'dai' : ''; $('nhac').textContent = T[1]; $('nhac').hidden = !T[1]; $('lam').textContent = T[2]; $('doi').textContent = T[3]; $('nhap').hidden = $('lam').hidden = k === 'trong'; $('so').hidden = $('mk').hidden = k !== 'trong'; $('k-cu').hidden = k !== 'mk'; $('c-ten').hidden = k === 'mk'; $('l-mk').textContent = k === 'mk' ? 'Mật khẩu mới:' : 'Mật khẩu:'; $('o-mk').autocomplete = k === 'vao' ? 'current-password' : 'new-password'; $('o-mk').value = $('o-cu').value = ''; if (k === 'trong') ghiSo();
 }
 const raNick = async () => { ban = 1; $('doi').textContent = 'Đang cất bài'; try { await Q.ra(); } catch {} ban = 0; quay.close(); ke(); };
-$('the').onclick = () => { bay(Q?.ten ? 'trong' : 'vao'); quay.showModal(); (Q?.ten ? $('dong') : $('o-ten')).focus(); if (Q?.ten) $('dong').blur(); };
+/* chưa có nick mà bấm băng, hay mở thẳng link game: mở sổ, vào nick xong thì chạy luôn băng đó. Máy chưa ai vào nick bao giờ thì mở trang làm nick mới */
+const tungVao = (v) => { try { v && localStorage.setItem('quan-tung-vao', '1'); return localStorage.getItem('quan-tung-vao'); } catch { return null; } };
+function moCong(a, loi) { dich = a; bay(tungVao() || loi ? 'vao' : 'moi'); noi(loi); if (!quay.open) quay.showModal(); $('o-ten').focus(); }
+/* tab khác vừa vào hay ra nick thì tab này theo */
+function docNick() { if (!Q?.docLai()) return; if (quay.open && !ban) quay.close(); ke(); }
+addEventListener('storage', (e) => { if (e.key === 'quan-nick' || e.key === null) docNick(); });
+/* giữ tên game và mã phòng trên địa chỉ tới lúc gấp sổ hoặc vào xong, để tải lại hay mở bằng trình duyệt khác vẫn đúng chỗ */
+quay.addEventListener('close', () => { if (location.search) history.replaceState(null, '', location.pathname); if (!$('phieu').classList.contains('xong')) dich = null; });
+$('the').onclick = () => { dich = null; bay(Q?.ten ? 'trong' : 'vao'); quay.showModal(); (Q?.ten ? $('dong') : $('o-ten')).focus(); if (Q?.ten) $('dong').blur(); };
 $('mk').onclick = () => { if (ban) return; bay('mk'); $('o-cu').focus(); };
 $('dong').onclick = () => quay.close(); quay.onclick = (e) => { if (e.target === quay) quay.close(); };
 $('doi').onclick = () => { if (ban) return; if (kieu === 'trong') return raNick(); bay({ vao: 'moi', moi: 'vao', mk: 'trong' }[kieu]); if (kieu !== 'trong') (kieu === 'mk' ? $('o-cu') : $('o-ten').value ? $('o-mk') : $('o-ten')).focus(); };
@@ -148,9 +182,10 @@ $('phieu').onsubmit = async (e) => {
   if (kieu === 'vao' || kieu === 'moi') { if (ten.length < 2) { $('o-ten').focus(); return noi(LOI.ten); } } if (kieu !== 'trong' && (mk.length < 6)) { $('o-mk').focus(); return noi(mk ? 'Mật khẩu phải từ 6 chữ.' : 'Chưa gõ mật khẩu.'); }
   ban = 1; $('lam').disabled = true; $('lam').textContent = 'ĐỢI'; let r = {}; try { r = kieu === 'mk' ? await Q.doiMk($('o-cu').value, mk) : await Q[kieu](ten, mk); } catch { r = { loi: 'mang' }; } ban = 0; $('lam').disabled = false; $('lam').textContent = chu;
   if (r.loi) { noi(LOI[r.loi] || 'Có trục trặc, thử lại giúp quán.'); if (r.loi === 'the') ke(); return; }
-  $('moc').textContent = { vao: 'VÀO QUÁN', moi: 'ĐÃ GHI SỔ', mk: 'ĐÃ ĐỔI' }[kieu]; document.activeElement?.blur(); $('phieu').classList.add('xong'); ke(); setTimeout(() => { $('phieu').classList.remove('xong'); quay.close(); }, 1000);
+  $('moc').textContent = { vao: 'VÀO QUÁN', moi: 'ĐÃ GHI SỔ', mk: 'ĐÃ ĐỔI' }[kieu]; document.activeElement?.blur(); $('phieu').classList.add('xong'); if (kieu !== 'mk') tungVao(1); const d = kieu === 'mk' ? null : dich, k = ke(); setTimeout(async () => { if (d) await Promise.race([k, new Promise((x) => setTimeout(x, 4000))]); $('phieu').classList.remove('xong'); quay.close(); dich = null; if (d && Q.ten) d.click(); }, 1000);
 };
 ke();
+{ const u = new URLSearchParams(location.search), a = u.has('vao') && document.querySelector(`.bang[data-ma="${CSS.escape(u.get('vao'))}"]`); if (a && Q?.ten) { history.replaceState(null, '', location.pathname); a.href = a.href.split('#')[0] + DUOI; a.click(); } else if (a && Q) { a.href = a.href.split('#')[0] + DUOI; moCong(a, u.get('vi') === 'the' ? LOI.the : ''); } }
 </script>
 </body>
 </html>
