@@ -35,6 +35,14 @@ header p{display:none;color:#4a1c10;font-weight:600;margin-top:10px}
 #cai .cuon{animation:cam-bang 4s linear infinite}#cai .sang{opacity:0;animation:bat-den 4s linear infinite}
 @keyframes cam-bang{0%,24%{transform:none}31%{transform:translateY(calc(var(--n)*-19px)) rotate(-6deg)}37%{transform:translateY(calc(var(--n)*-19px)) rotate(5deg)}42%{transform:translateY(calc(var(--n)*-21px))}46%,86%{transform:translateY(8px)}91%{transform:translateY(calc(var(--n)*-16px))}95%{transform:translateY(-4px)}98%,100%{transform:none}}
 @keyframes an-phim{0%,45%{translate:0 0;rotate:0deg}47%{translate:0 5px;rotate:-1deg}51%{translate:0 -4px;rotate:.7deg}55%{translate:0 1px;rotate:-.3deg}58%,100%{translate:0 0;rotate:0deg}}
+#cai b{transform-origin:0 60%;animation:nhay-chu 4s linear infinite}
+@keyframes nhay-chu{0%,46%{color:#fff8e6;transform:none}47%,51%{color:#ffd45e;transform:scale(1.04)}52%,55%{color:#fff8e6;transform:none}56%,60%{color:#ffd45e;transform:scale(1.04)}61%,64%{color:#fff8e6;transform:none}65%,71%{color:#ffd45e;transform:scale(1.04)}74%,100%{color:#fff8e6;transform:none}}
+/* kéo xuống quá đầu trang thì nút đi theo, nằm dưới đáy màn */
+.co-cai main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}.co-cai #cai.theo{position:fixed;z-index:6;left:max(14px,env(safe-area-inset-left,0px));right:auto;width:min(420px,100vw - 28px);top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 6px 0 #5a1810,0 0 0 4px #f1ead9,0 6px 0 4px #b7aa8d;animation:an-phim 4s linear infinite,troi-len .22s ease-out}
+#cai.theo{--n:.8!important}@media (min-width:351px) and (max-width:385px) and (min-height:481px){#cai{gap:6px;padding:0 9px 0 14px}#cai svg{width:97px;height:80px;margin-top:-16px}}
+@keyframes troi-len{from{transform:translateY(130%)}}.cam #cai.theo{visibility:hidden}
+@media (max-height:480px){.co-cai #cai.theo{left:auto;right:max(14px,env(safe-area-inset-right,0px));width:auto}.co-cai main{padding-bottom:0}}
+@media (min-width:760px) and (min-height:481px){.co-cai main{padding-bottom:0}}
 @keyframes bat-den{0%,46%{opacity:0}47%,49%{opacity:1}50%{opacity:.25}52%,86%{opacity:1}87%,100%{opacity:0}}
 #cai .cuon{transform-box:fill-box;transform-origin:50% 100%}
 @media (max-width:350px){.the{padding-right:10px}.the small{font-size:13.5px;white-space:nowrap}#cai{gap:8px;padding:0 8px 0 12px}#cai svg{width:86px;height:71px;margin-top:-8px}#cai b{font-size:20px}#cai small{font-size:14px}}
@@ -147,6 +155,7 @@ let moi = null; const UA = navigator.userAgent, TAO = /iPhone|iPad|iPod/.test(UA
 const TRONG = /FBAN|FBAV|FB_IAB|Zalo|Instagram|TikTok|musical_ly|Bytedance/i.test(UA), nutCai = document.getElementById('cai'), cach = document.getElementById('cach');
 const hienCai = (h) => { nutCai.hidden = !h; B.classList.toggle('co-cai', h); }; const nhoCai = (v) => { try { v === undefined ? 0 : v ? localStorage.setItem('quan-da-cai', '1') : localStorage.removeItem('quan-da-cai'); return localStorage.getItem('quan-da-cai'); } catch { return null; } }, CHAM = matchMedia('(pointer:coarse)').matches; hienCai(!LA_APP && CHAM && !nhoCai());
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); moi = e; nhoCai(false); hienCai(!LA_APP && CHAM); }); /* trình duyệt mời cài nghĩa là máy chưa có quán, kể cả khi đã gỡ */ addEventListener('appinstalled', () => { nhoCai(true); hienCai(false); if (cach.open) cach.close(); });
+new IntersectionObserver((k) => nutCai.classList.toggle('theo', !k[0].isIntersecting && k[0].boundingClientRect.top < 0)).observe(document.querySelector('header')); /* đầu trang trôi khỏi màn thì nút đi theo */
 nutCai.onclick = async () => {
   if (moi) { const m = moi; moi = null; try { await m.prompt(); return; } catch {} }
   if (document.fullscreenElement) self.QUAN_TU_THOAT = 1, await document.exitFullscreen().catch(() => {}); /* thoát ra mới thấy nút của trình duyệt */
