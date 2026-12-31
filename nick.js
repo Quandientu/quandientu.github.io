@@ -23,6 +23,10 @@
     const h = new AbortController(), t = setTimeout(() => h.abort(), cho); try { const r = await fetch(MAY + '/' + viec, { method: 'POST', body: JSON.stringify(d), signal: h.signal, keepalive: vot }); return await r.json(); } catch { return { loi: 'mang' }; } finally { clearTimeout(t); } }
   // ra cổng. Từ lúc này game không ghi được bài nữa, kẻo bài của nick vừa ra nằm lại trên máy rồi lẫn sang người sau
   let chan = false; const CHO = new Promise(() => {}), raCong = (vi) => { chan = true; location.replace(GOC + '?vao=' + game + (vi ? '&vi=' + vi : '') + location.hash); return CHO; };
+  // quán dọn từ địa chỉ cũ sang: nhận bài chưa gắn nick của máy này. Chỉ nhận từ đúng trang cũ, một lần, và chỉ vào game máy chưa có bài
+  { const m = location.hash.match(/&?don=([^&]*)/); if (m) { try {
+      if (document.referrer.startsWith(self.__QUAN_CU || 'https://vietlong1607-cloud.github.io/') && !doc('quan-da-don')) { ghi('quan-da-don', '1'); const d = jd(decodeURIComponent(m[1])) || {}; for (const g in GAME) if (d[g] && !moc(g) && !GAME[g].co(gomBai(g)) && GAME[g].co(d[g])) datBai(g, d[g]); }
+    } catch {} const h = location.hash.replace(m[0], ''); history.replaceState(null, '', location.pathname + location.search + (h.length > 1 ? h : '')); } }
   // link Vua Cờ cũ chuyển sang đây kèm bài cũ
   if (game === 'vua-co') { const m = location.hash.match(/&?cu=([^&]*)/); if (m) { try { // dữ liệu nằm trên link nên phải soi kỹ: thế đã giải thì gộp, ván dở chỉ nhận khi máy chưa có
       const [KV, KT] = G.khoa, d = jd(decodeURIComponent(m[1])) || {}, so = Number.isFinite, ban = (s) => !!s && Array.isArray(s.o) && s.o.length === 64 && s.o.every((q) => q === null || (q && so(q.ma) && (q.phe === 0 || q.phe === 1) && /^[RNBQKP]$/.test(q.loai))) && [0, 1].every((p) => s.o.filter((q) => q?.phe === p && q.loai === 'K').length === 1) && (s.luot === 0 || s.luot === 1) && so(s.quyen) && so(s.ep) && Array.isArray(s.nuoc) && s.nuoc.every(so);
