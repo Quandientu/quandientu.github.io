@@ -107,7 +107,9 @@
   };
   if (G) self.QUAN.xong.finally(trongGame);
   // điện thoại: chạm lần đầu là mở full màn hình. Trình duyệt không cho tự mở khi chưa chạm. Chỉ mở một lần, người chơi tự thoát thì thôi. Cắn Núi và Đường Về Làng tự làm trong game
-  if ((!game || game === 'vua-co') && matchMedia('(pointer:coarse)').matches && !matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches && !navigator.standalone) {
+  // mở từ biểu tượng đã cài mà vẫn còn thanh trắng ở trên thì chưa phải full: đo chiều cao thật, đừng tin display-mode
+  const phuKin = innerHeight >= (matchMedia('(orientation:portrait)').matches ? Math.max : Math.min)(screen.width, screen.height) - 12, daCai = matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches || navigator.standalone;
+  if ((!game || game === 'vua-co') && matchMedia('(pointer:coarse)').matches && !(daCai && phuKin)) {
     const R = document.documentElement, mo = R.requestFullscreen || R.webkitRequestFullscreen, thoi = () => removeEventListener('pointerup', cham, true), daThoat = (v) => { try { if (v) sessionStorage.setItem('quan-thoat-full', '1'); return sessionStorage.getItem('quan-thoat-full'); } catch { return null; } }; let roi = false, hen = 0;
     const cham = (e) => { if (e.pointerType === 'mouse' || daThoat() || e.target.closest?.('[data-nguyen]')) return; if (document.fullscreenElement) return thoi(); try { Promise.resolve(mo.call(R, { navigationUI: 'hide' })).then(thoi, () => {}); } catch {} };
     document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) return; if (self.QUAN_TU_THOAT) { self.QUAN_TU_THOAT = 0; if (mo) addEventListener('pointerup', cham, true); return; } hen = setTimeout(() => { if (!roi && !document.hidden && !document.fullscreenElement) daThoat(true); }, 400); }); // tự thoát full thì cả lượt này không ép lại
