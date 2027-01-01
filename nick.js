@@ -109,6 +109,7 @@
     vao: (t, m) => cam('vao', t, m), moi: (t, m) => cam('moi', t, m), coBaiKhach: (x) => Object.keys(GAME).some((g) => (!x || g === x) && !moc(g) && GAME[g].co(gomBai(g))),
     async doiMk(cu, moi) { const r = await goi('doimk', cua({ cu: await maHoa(toi.ten, cu), mk: await maHoa(toi.ten, moi) }), { cho: 15000 }); if (r.the) { toi.the = r.the; ghi(K, JSON.stringify(toi)); } return r; },
     async hut() { if (!toi) return {}; const r = await goi('bai', cua({})); if (r.loi === 'the') return theHong() ? r : self.QUAN.hut(); if (r.loi) return r; const kq = {}; for (const g in GAME) { const k = await dongBo(g, { im: true, bai: r.bai[g] || null }), b = gomBai(g); kq[g] = k !== 'lech' && GAME[g].co(b) ? b : r.bai[g]?.dl || {}; } return { bai: kq }; },
+    /* Vườn Men Lam: bảng xếp hạng, thăm vườn. Link thử không gắn nick vẫn xem được */ async vuon(lam, d = {}) { const t = jd(doc(K)); if (!game && t) toi = t; if (lam === 'bang' && game) await canh(); const r = await goi('vuon', { ...(toi ? cua({}) : {}), lam, ...d }, { cho: 9000 }); if (r.loi === 'the' && toi) { if (!theHong()) return self.QUAN.vuon(lam, d); if (game) return raCong('the'); if (lam === 'bang' || lam === 'tham') return self.QUAN.vuon(lam, d); } return r; },
     async ra() { if (!toi) return; for (const g in GAME) if ((!moc(g) || moc(g).nick === nho(toi.ten)) && khac(g) && GAME[g].co(gomBai(g))) await gui(g); await goi('ra', cua({}), { cho: 4000 }); quenNick(); },
   };
   if (G) self.QUAN.xong.finally(trongGame);
