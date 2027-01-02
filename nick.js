@@ -47,7 +47,10 @@
     const t = jd(doc(K)); if (!toi) return true; if (!t || t.the === toi.the) { quenNick(); return true; }
     const cung = nho(t.ten) === nho(toi.ten); toi = t; if (!cung && game) { chan = true; location.reload(); } return false;
   }
-  function quenNick() { const n = toi && nho(toi.ten); toi = null; ghi(K, null); if (n) for (const g in GAME) if (moc(g)?.nick === n || (!moc(g) && GAME[g].co(gomBai(g)))) catDi(g, n); }
+  // trò nào chơi lúc nào, để quán xếp băng vừa chơi lên đầu. Đi theo nick: ra nick thì quên
+  const KV = 'quan-vua', docVua = () => { const d = jd(doc(KV)), o = {}; if (d && typeof d === 'object') for (const g in GAME) if (d[g] > 0 && d[g] <= Date.now() + 1000) o[g] = +d[g]; return o; }, ghiVua = (g, l) => { const o = docVua(); if (!(l > (o[g] || 0))) return; o[g] = l; ghi(KV, JSON.stringify(o)); };
+  if (G && toi) ghiVua(game, Date.now());
+  function quenNick() { const n = toi && nho(toi.ten); toi = null; ghi(K, null); ghi(KV, null); if (n) for (const g in GAME) if (moc(g)?.nick === n || (!moc(g) && GAME[g].co(gomBai(g)))) catDi(g, n); }
   async function gui(g, { de = 0, vot = false } = {}) {
     if (!toi) return { loi: 'the' }; const b = gomBai(g), n = nho(toi.ten), m = moc(g); stt = Math.max(Date.now(), stt + 1); const h = bam(b), s = stt; daGui.add(s); let r = await goi('luu', cua({ game: g, so: m?.so || 0, ai, stt: s, dl: b, de, giu: GAME[g].co(b) ? 0 : 1 }), { vot: vot && JSON.stringify(b).length < 50000 });
     if (r.loi === 'lech' && r.bai?.ai === ai && daGui.has(r.bai.stt) && moc(g)?.nick !== n) { datMoc(g, { nick: n, so: r.bai.so, bam: bam(r.bai.dl) }); return gui(g, { de, vot }); } // lần gửi đầu tới nơi mà chưa kịp nghe trả lời
@@ -108,8 +111,9 @@
     get ten() { return toi?.ten || ''; }, docLai() { const t = jd(doc(K)), k = t?.the !== toi?.the; toi = t; return k; }, /* tab khác vừa vào hay ra nick */ xong: !G ? Promise.resolve('khong') : !toi ? raCong() : moGame().catch(() => 'hong').then((r) => (r === 'the' || !toi ? raCong('the') : r)), ke: (g, b) => (GAME[g]?.co(b) ? GAME[g].ke(b) : ''),
     vao: (t, m) => cam('vao', t, m), moi: (t, m) => cam('moi', t, m), coBaiKhach: (x) => Object.keys(GAME).some((g) => (!x || g === x) && !moc(g) && GAME[g].co(gomBai(g))),
     async doiMk(cu, moi) { const r = await goi('doimk', cua({ cu: await maHoa(toi.ten, cu), mk: await maHoa(toi.ten, moi) }), { cho: 15000 }); if (r.the) { toi.the = r.the; ghi(K, JSON.stringify(toi)); } return r; },
-    async hut() { if (!toi) return {}; const r = await goi('bai', cua({})); if (r.loi === 'the') return theHong() ? r : self.QUAN.hut(); if (r.loi) return r; const kq = {}; for (const g in GAME) { const k = await dongBo(g, { im: true, bai: r.bai[g] || null }), b = gomBai(g); kq[g] = k !== 'lech' && GAME[g].co(b) ? b : r.bai[g]?.dl || {}; } return { bai: kq }; },
+    vua: () => (toi ? docVua() : {}), async hut() { if (!toi) return {}; const r = await goi('bai', cua({})); if (r.loi === 'the') return theHong() ? r : self.QUAN.hut(); if (r.loi) return r; const kq = {}; for (const g in GAME) { if (r.bai[g]?.luc && (r.bai[g].ai !== ai || !docVua()[g]) && GAME[g].co(r.bai[g].dl || {})) ghiVua(g, Math.min(r.bai[g].luc, Date.now())); }  for (const g in GAME) { const k = await dongBo(g, { im: true, bai: r.bai[g] || null }), b = gomBai(g); kq[g] = k !== 'lech' && GAME[g].co(b) ? b : r.bai[g]?.dl || {}; } return { bai: kq }; },
     /* Vườn Men Lam: bảng xếp hạng, thăm vườn. Link thử không gắn nick vẫn xem được */ async vuon(lam, d = {}) { const t = jd(doc(K)); if (!game && t) toi = t; if (lam === 'bang' && game) await canh(); const r = await goi('vuon', { ...(toi ? cua({}) : {}), lam, ...d }, { cho: 9000 }); if (r.loi === 'the' && toi) { if (!theHong()) return self.QUAN.vuon(lam, d); if (game) return raCong('the'); if (lam === 'bang' || lam === 'tham') return self.QUAN.vuon(lam, d); } return r; },
+    /* bảng xếp hạng của năm game: lam = 'lay' hay 'gui'. Mất mạng, chưa có nick thì trả loi, game tự gửi bù lần sau */ async bang(lam, d = {}) { if (!toi || !game) return { loi: 'the' }; const r = await goi('bang', cua({ game, lam, ...d }), { cho: 9000 }); if (r.loi === 'the') return theHong() ? (chan ? CHO : raCong('the')) : self.QUAN.bang(lam, d); return r; },
     async ra() { if (!toi) return; for (const g in GAME) if ((!moc(g) || moc(g).nick === nho(toi.ten)) && khac(g) && GAME[g].co(gomBai(g))) await gui(g); await goi('ra', cua({}), { cho: 4000 }); quenNick(); },
   };
   if (G) self.QUAN.xong.finally(trongGame);
